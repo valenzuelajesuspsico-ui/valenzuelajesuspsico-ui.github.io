@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesús Valenzuela · Neuropsicólogo</title>
+<meta name="description" content="Evaluación neuropsicológica y psicoterapia en Tijuana para niños desde 6 años, adolescentes, adultos y adultos mayores.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valenzuelajesuspsico-ui.github.io/">
+<meta property="og:title" content="Jesús Valenzuela · Neuropsicólogo">
+<meta property="og:description" content="Evaluación neuropsicológica y psicoterapia en Tijuana. Servicios, costos, ubicación y WhatsApp.">
+<meta property="og:image" content="https://valenzuelajesuspsico-ui.github.io/foto-consultorio.jpg">
+<meta name="theme-color" content="#1F5E86">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico y cercano; datos claros, nada de adornos.
+   IDEA: tablero de bloques, como el expediente ordenado de un consultorio.
+   PICTURE: la foto real del consultorio, grande, con los años de práctica.
+   COLOUR and TYPE: azul y verde del logo; fondo azul pleno, bloques blancos; Plus Jakarta Sans.
+   LAYOUT: una columna de bloques (máx. 520px), acciones arriba, detalle de servicios desplegable. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#1F5E86,#0B1E2B);--tile:light-dark(#FFFFFF,#13293A);--soft:light-dark(#EEF4F8,#1A3448);
+ --ink:light-dark(#0F2A3D,#E6EEF4);--mute:light-dark(#3D5363,#A9BCCB);--blue:light-dark(#1F5E86,#8CC3E6);
+ --green:light-dark(#2E7D3A,#9BD88C);--greenbg:light-dark(#E5F4DF,#1C3A2A);--line:light-dark(#DCE6EC,#25425A);
+ --deep:light-dark(#0F2A3D,#081722);--btn:#2E78A6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 28px;display:flex;flex-direction:column;gap:12px}
+.tile{background:var(--tile);border-radius:24px;padding:20px}
+h1{margin:4px 0 0;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0 0 12px;font-size:20px;line-height:1.2;font-weight:800}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:56px;height:56px}
+.who small{display:block;font-size:14px;color:var(--mute);line-height:1.35}
+.who b{font-size:14px;color:var(--green)}
+.sub{margin:6px 0 0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{padding:6px 12px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:600}
+.photo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:var(--soft)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--blue)}
+.stat span{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--mute)}
+.team{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.team svg{width:26px;height:26px;flex:none;stroke:var(--green);margin-top:2px}
+.team p{margin:0;font-size:15px;line-height:1.45}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.act{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:16px;border-radius:24px;background:var(--tile);text-decoration:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.act svg{width:26px;height:26px;stroke:var(--btn)}
+.act strong{display:block;font-size:16px;line-height:1.2}
+.act span{display:block;margin-top:4px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.act.main{background:var(--btn);color:#fff}.act.main svg{stroke:#fff}.act.main span{color:#E3EFF7}
+.act:focus-visible,summary:focus-visible,.link:focus-visible{outline:3px solid #A6E08F;outline-offset:2px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 2px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .t{flex:1}
+summary strong{display:block;font-size:16px;line-height:1.25}
+summary span{font-size:14px;color:var(--mute)}
+summary i{font-style:normal;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+details[open] summary i{color:var(--green)}
+.body{padding:2px 2px 18px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.step{display:grid;grid-template-columns:30px 1fr;gap:10px}
+.n{width:30px;height:30px;border-radius:15px;background:#70BF5A;color:#0E2E14;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row b{font-size:15px}.row em{font-style:normal;font-weight:800;color:var(--blue);white-space:nowrap;text-align:right}
+.row em small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.step p{margin:2px 0 0;color:var(--mute);line-height:1.45}
+.total{background:var(--greenbg);border-radius:16px;padding:14px 16px}
+.total b{display:block;font-size:22px;line-height:1.2;white-space:nowrap}
+.total p{margin:4px 0 0;font-size:14px;line-height:1.45}
+.price{display:flex;align-items:baseline;gap:10px}
+.price b{font-size:34px;line-height:1;font-weight:800;color:var(--blue)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--mute);line-height:1.45}
+ul b{color:var(--ink)}
+.warn{background:light-dark(#FFF4E5,#3A2A12);border-radius:14px;padding:12px 14px;font-size:14px}
+.note{margin:14px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+.dark{background:var(--deep);color:#E6EEF4}
+.dark h2{color:#fff}
+.grp{margin-top:16px}.grp:first-of-type{margin-top:0}
+.grp h3{margin:0 0 8px;font-size:14px;font-weight:700;color:#9BD88C}
+.it{padding:8px 0 8px 14px;border-left:2px solid #2E78A6}
+.it b{display:block;font-size:15px;line-height:1.3}
+.it span{font-size:13px;color:#A9BCCB}
+.ced{margin-top:8px;font-size:14px;color:#C9D8E3}
+.small{font-size:13px;color:#A9BCCB;margin:8px 0 0}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-size:14px;font-weight:700}
+.dark .link{background:#1A3448;color:#fff}
+.place .link{background:var(--btn);color:#fff;margin-top:12px}
+.place p{margin:0 0 6px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:15px;color:var(--mute);margin-top:8px}
+.hrs b{color:var(--ink);font-weight:600}
+.fb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 18px;text-align:center;border-radius:24px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:700}
+.fb svg{stroke:#fff;flex:none}
+footer{text-align:center;font-size:13px;color:#D6E6F0;line-height:1.5;padding:6px 10px 0}
+@media (prefers-reduced-motion:no-preference){details[open] .body{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section class="tile">
+ <div class="who"><img src="isotipo-color.png" alt="Logotipo de Jesús Valenzuela"><div><b>Neuropsicólogo</b><small>Tijuana, Baja California</small></div></div>
+ <h1>Jesús Valenzuela</h1>
+ <p class="sub">Psicólogo · Neuropsicología clínica y psicoterapia cognitivo-conductual</p>
+ <div class="chips"><span class="chip">Niños desde 6 años</span><span class="chip">Adolescentes</span><span class="chip">Adultos</span><span class="chip">Adultos mayores</span></div>
+</section>
+
+<div class="photo"><img src="foto-consultorio.jpg" alt="Jesús Valenzuela en su consultorio"></div>
+
+<section class="tile" aria-label="Experiencia">
+ <div class="stats">
+  <div class="stat"><b>+500</b><span>evaluaciones neuropsicológicas realizadas</span></div>
+  <div class="stat"><b>10 años</b><span>en neuropsicología clínica, desde 2016</span></div>
+ </div>
+ <div class="team"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5M14 14.2c3.3-.6 6.5 1.4 6.5 4.8"/></svg><p>Trabajo de forma interdisciplinaria con psiquiatría, terapia ocupacional y otras áreas de la salud, para que tu atención esté coordinada.</p></div>
+</section>
+
+<nav class="acts" aria-label="Contacto">
+ <a class="act main" href="https://wa.me/526643535966?text=Hola%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20una%20consulta.">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+  <div><strong>Escríbeme por WhatsApp</strong><span>664 353 5966</span></div></a>
+ <a class="act" href="tel:+526643535966">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  <div><strong>Llamar</strong><span>664 353 5966</span></div></a>
+ <a class="act" href="mailto:valenzuela.jesus.psico@gmail.com">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+  <div><strong>Correo</strong><span>valenzuela.jesus.psico@gmail.com</span></div></a>
+ <a class="act" href="contacto.vcf" download="Jesus-Valenzuela.vcf">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/></svg>
+  <div><strong>Guardar contacto</strong><span>Agrégame a tus contactos</span></div></a>
+</nav>
+
+<section class="tile" aria-labelledby="sv">
+ <h2 id="sv">Servicios</h2>
+
+ <details>
+  <summary><div class="t"><strong>Evaluación neuropsicológica infantil</strong><span>De 6 a 17 años · presencial</span></div><i>Ver detalles</i></summary>
+  <div class="body">
+   <div class="step"><div class="n">1</div><div><div class="row"><b>Historia clínica</b><em>$1,200</em></div><p>2 horas, solo papás o tutores. Repasamos su desarrollo, desde el embarazo hasta hoy, para decidir qué evaluar. Trae boletas, reportes escolares y estudios previos.</p></div></div>
+   <div class="step"><div class="n">2</div><div><div class="row"><b>Aplicación de pruebas</b><em>$1,600<small>por sesión</small></em></div><p>2 horas por sesión, por lo general 3 o 4. Trabajo directamente con tu hijo o hija, con pausas según su ritmo, usando pruebas estandarizadas con licencia vigente.</p></div></div>
+   <div class="step"><div class="n">3</div><div><div class="row"><b>Entrega de informe</b><em>$1,800</em></div><p>Una semana después de las pruebas te explico los resultados y recibes el informe digital con su perfil neuropsicológico, la impresión diagnóstica, recomendaciones para casa y escuela y, si hace falta, canalización a psiquiatría, psicoterapia, medicina general o terapia de lenguaje.</p></div></div>
+   <div class="total"><b>Total: $7,800 a $9,400</b><p>Se paga por sesión, no en un solo pago. Varía según si las pruebas llevan 3 o 4 sesiones; te lo confirmo al terminar la historia clínica.</p></div>
+  </div>
+ </details>
+
+ <details>
+  <summary><div class="t"><strong>Evaluación neuropsicológica para adultos</strong><span>Adultos y adultos mayores · presencial</span></div><i>Ver detalles</i></summary>
+  <div class="body">
+   <div class="step"><div class="n">1</div><div><div class="row"><b>Historia clínica</b><em>$1,500</em></div><p>2 horas; puede acompañarte un familiar. Repasamos tu desarrollo y tus antecedentes médicos, académicos y laborales para decidir qué evaluar. Trae estudios o evaluaciones previas.</p></div></div>
+   <div class="step"><div class="n">2</div><div><div class="row"><b>Aplicación de pruebas</b><em>$1,800<small>por sesión</small></em></div><p>2 horas por sesión, por lo general 3 o 4, con pausas cuando las necesites. Pruebas estandarizadas con licencia vigente.</p></div></div>
+   <div class="step"><div class="n">3</div><div><div class="row"><b>Entrega de informe</b><em>$1,800</em></div><p>Una semana después de las pruebas te explico los resultados y recibes el informe digital con tu perfil neuropsicológico, la impresión diagnóstica, recomendaciones para tu vida diaria, laboral o académica y, si hace falta, canalización a psiquiatría, psicoterapia, neurología o medicina general.</p></div></div>
+   <div class="total"><b>Total: $8,700 a $10,500</b><p>Se paga por sesión, no en un solo pago. Varía según si las pruebas llevan 3 o 4 sesiones; te lo confirmo al terminar la historia clínica.</p></div>
+  </div>
+ </details>
+
+ <details>
+  <summary><div class="t"><strong>Psicoterapia presencial</strong><span>Adultos · enfoque cognitivo-conductual (TCC)</span></div><i>Ver detalles</i></summary>
+  <div class="body">
+   <div class="price"><b>$900</b><span>por sesión · 50 minutos aprox.</span></div>
+   <ul>
+    <li><b>Primera sesión, de encuadre:</b> hablamos de lo que te trae, resolvemos tus dudas y definimos juntos el objetivo de la terapia.</li>
+    <li><b>Al inicio,</b> una sesión por semana.</li>
+    <li><b>Después,</b> cada dos o tres semanas y luego una vez al mes, hasta concluir el proceso.</li>
+   </ul>
+  </div>
+ </details>
+
+ <details>
+  <summary><div class="t"><strong>Psicoterapia en línea</strong><span>Para quienes viven fuera de Baja California</span></div><i>Ver detalles</i></summary>
+  <div class="body">
+   <div class="price"><b>$900</b><span>por sesión · 50 min · Google Meet</span></div>
+   <ul>
+    <li><b>Pago anticipado:</b> por transferencia, a más tardar un día antes. Envía tu comprobante por WhatsApp y te mando el enlace de la videollamada.</li>
+    <li><b>Para conectarte necesitas</b> estar en casa, en un espacio privado donde nadie te escuche, con conexión estable, cámara encendida y, de preferencia, audífonos.</li>
+    <li><b>No es posible tomar la sesión</b> desde cafés, estacionamientos, manejando o en lugares con otras personas. En ese caso la sesión no se realiza y se cobra.</li>
+    <li><b>Horarios en hora de Tijuana.</b> Si se cae la conexión y no logramos restablecerla, vemos juntos si es posible reagendar.</li>
+    <li><b>Las sesiones no se graban,</b> de ninguna de las dos partes.</li>
+   </ul>
+   <div class="warn">La terapia en línea no es un servicio de urgencias. En una crisis, llama al 911 o acude a urgencias.</div>
+  </div>
+ </details>
+
+ <p class="note">En todos los servicios: pago en efectivo o transferencia, factura electrónica y cancelaciones con un día de anticipación, dentro del horario de atención. Después del primer contacto te envío el consentimiento informado, donde te explico tus derechos y responsabilidades durante el proceso.</p>
+</section>
+
+<section class="tile dark" aria-labelledby="fm">
+ <h2 id="fm">Formación</h2>
+ <div class="grp"><h3>Con cédula profesional</h3>
+  <div class="it"><b>Licenciatura en Psicología</b><span>Universidad Autónoma de Baja California · Cédula 9749175</span></div>
+  <div class="it"><b>Maestría en Psicoterapia Familiar y de Pareja</b><span>Instituto Regional de Estudios de la Familia · Cédula 15141347</span></div>
+ </div>
+ <div class="grp"><h3>En curso</h3>
+  <div class="it"><b>Maestría en Evaluación y Rehabilitación Neuropsicológica</b><span>ISEO</span></div>
+ </div>
+ <div class="grp"><h3>Formación complementaria</h3>
+  <div class="it"><b>Especialización en Neuropsicología Clínica</b><span>Instituto Superior de Estudios Psicológicos, Barcelona</span></div>
+  <div class="it"><b>Máster en Psicoterapia Cognitivo-Conductual</b><span>Instituto Superior de Estudios Psicológicos, Barcelona</span></div>
+  <div class="it"><b>Máster en Neurociencia Experimental y Clínica</b><span>Universidad de Murcia, España</span></div>
+  <div class="it"><b>Diplomado en Alzheimer y otras demencias</b><span>Instituto Nacional de Geriatría</span></div>
+  <p class="small">Títulos propios y diplomados; no otorgan cédula profesional en México.</p>
+ </div>
+ <div class="links">
+  <a class="link" href="https://orcid.org/0009-0006-1097-1101">Ver mi perfil ORCID</a>
+  <a class="link" href="https://www.doctoralia.com.mx/perfil/jesus-valenzuela">Opiniones en Doctoralia</a>
+ </div>
+</section>
+
+<section class="tile place" aria-labelledby="cs">
+ <h2 id="cs">Consultorio</h2>
+ <p>Blvd. Cucapah #21804, Plaza del Paseo, Col. Lomas del Matamoros, Tijuana, B.C.</p>
+ <div class="hrs"><b>Lunes a jueves</b><span>12:00 a 19:00</span><b>Viernes y sábado</b><span>10:00 a 15:00</span></div>
+ <a class="link" href="https://share.google/S7edzI8RGvtyq7oE4">Abrir en Google Maps</a>
+</section>
+
+<a class="fb" href="https://www.facebook.com/share/1HwuNMFSPV/">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg>
+ Neuropsicólogo Jesús Valenzuela en Facebook</a>
+
+<footer>Jesús Valenzuela · Psicólogo · Cédulas profesionales 9749175 / 15141347</footer>
+</main>
+
+</body>
+</html>
