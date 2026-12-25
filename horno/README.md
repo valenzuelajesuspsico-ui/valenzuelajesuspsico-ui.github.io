@@ -10,6 +10,7 @@ App: https://valenzuelajesuspsico-ui.github.io/horno/
 - `logica.js`: conversiones, regla de tiempos y qué molde cabe.
 - `app.js` y `plantilla.html`: pantallas y diseño.
 - `img/`: dibujos. `dibujos/`: los programas con que se hicieron.
+- `dibujos/icono.py`: el ícono, un horno con una abeja.
 - `sonido/`: la campanilla (grabación de dominio público, VCSL, CC0).
 
 Después de un cambio: `node fuente/build.js`, y las pruebas de `fuente/pruebas/`.

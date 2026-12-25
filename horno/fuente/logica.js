@@ -55,18 +55,35 @@
     s.push({ id: 'hornea', m: p.pon - a, desde: a, ...k0 }); if (p.enf) s.push({ id: 'enfria', m: p.enf }); return s;
   }
 
-  /* --- moldes (cm por dentro del horno: 34 de ancho, 29 de fondo, 14 de alto) --- */
+  /* --- moldes (por dentro el horno mide 34.3 cm de ancho, 29.2 de fondo y 14 de alto; dato de Breville) --- */
   const area = m => m.f === 'r' ? Math.PI * m.d * m.d / 4 : m.l * m.w;
   function cabe(m) {
     let [a, b] = m.f === 'r' ? [m.d, m.d] : [Math.max(m.l, m.w), Math.min(m.l, m.w)]; const h = m.h || 5;
-    if (h > 9) return { r: 'no', t: 'Es muy alto: adentro hay 14 cm y arriba quedaría pegado a la resistencia.' };
-    if (a > 34 || b > 29.5) return { r: 'no', t: 'No entra. Adentro hay 34 cm de ancho y 29 de fondo, contando asas y orillas.' };
-    if (h > 6) return { r: 'justo', t: 'Entra, pero es alto. Llénalo solo a la mitad y vigila que no se tueste arriba.' };
-    if (a > 31 || b > 26.5) return { r: 'justo', t: 'Céntralo: el aire necesita pasar por los lados.' };
+    if (h > 9.5) return { r: 'no', t: 'Es muy alto: adentro hay 14 cm y arriba quedaría pegado a la resistencia.' };
+    if (a > 33.6 || b > 29) return { r: 'no', t: 'No entra. Adentro hay 34 cm de ancho y 29 de fondo, contando asas y orillas.' };
+    if (b > 27.4) return { r: 'justo', t: 'Queda a medio centímetro de la puerta y del fondo, y el aire casi no pasa. Úsalo solo si no tienes otro.' };
+    if (a > 31 || b > 26.5) return { r: 'justo', t: 'Que no tenga asas ni orillas anchas. Céntralo: el aire necesita pasar por los lados.' };
+    if (h > 7) return { r: 'justo', t: 'Entra, pero es alto. Llénalo solo a la mitad y vigila que no se tueste arriba.' };
     return { r: 'si', t: 'Cabe bien y el aire circula alrededor.' };
+  }
+  /* Planchas como se venden en México: 13 × 9, 18 × 12, 20 × 13 y 24 × 18 pulgadas (catálogo de Moldes ACSA). */
+  const FRAC = [['¼ de plancha', 33, 23], ['½ plancha', 46, 30], ['¾ de plancha', 51, 33], ['una plancha completa', 61, 46]];
+  /** Centímetros a pulgadas, a la media más cercana: 24 → 9½. */
+  const pulg = cm => { const x = Math.round(cm / 1.27) / 2, e = Math.floor(x); return (e || !x ? String(e) : '') + (x > e ? '½' : ''); };
+  /** Un molde dicho en planchas: exacto, parecido, entre dos tamaños, o la parte de la mezcla de ¼ que lleva. */
+  function fraccion(m) {
+    const A = area(m), Q = FRAC[0][1] * FRAC[0][2], r = A / Q;
+    if (m.f !== 'r') {
+      const a = Math.max(m.l, m.w), b = Math.min(m.l, m.w); for (const [n, L, W] of FRAC) if (Math.abs(a - L) <= 1 && Math.abs(b - W) <= 1) return n;
+      const [n, k] = FRAC.map(([n, L, W]) => [n, A / (L * W)]).sort((x, y) => Math.abs(Math.log(x[1])) - Math.abs(Math.log(y[1])))[0];
+      if (k >= .78 && k <= 1.22) return (k < .97 ? 'poco menos de ' : k > 1.03 ? 'poco más de ' : 'lo mismo que ') + n;
+      if (r > 1) { const s = FRAC.findIndex(([, L, W]) => L * W > A); return s < 0 ? 'más de una plancha completa' : 'entre ' + ['¼', '½', '¾'][s - 1] + ' y ' + ['', '½ plancha', '¾ de plancha', 'una plancha completa'][s]; }
+    }
+    if (r > 1.05) return 'más que ¼ de plancha'; if (r > .88) return 'casi lo mismo que ¼ de plancha';
+    return [[.2, 'menos de una cuarta parte'], [.29, 'una cuarta parte'], [.38, 'una tercera parte'], [.46, 'poco menos de la mitad'], [.54, 'la mitad'], [.61, 'poco más de la mitad'], [.71, 'dos terceras partes'], [.785, 'tres cuartas partes'], [9, 'cuatro quintas partes']].find(x => r <= x[0])[1] + ' de ¼ de plancha';
   }
   function otroMolde(a, b) { const k = area(b) / area(a); return { k, r: Math.round(k * 20) / 20, tandas: k >= .98 ? 1 : Math.ceil(1 / k - .04) }; }
 
-  G.LOG = { cf, fc, r5, convertir, tabla, revisar, reloj, mmss, regla, tramos, area, cabe, otroMolde };
+  G.LOG = { cf, fc, r5, convertir, tabla, revisar, reloj, mmss, regla, tramos, area, cabe, FRAC, pulg, fraccion, otroMolde };
   if (typeof module !== 'undefined') module.exports = G.LOG;
 })(typeof window !== 'undefined' ? window : globalThis);

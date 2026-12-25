@@ -124,7 +124,7 @@ class Hoja:
         m = s.mascara(cam)
         dx = (ruido2(s.H, s.W, 26*S, s.sem) - .5) * 2 * dist * S + (ruido2(s.H, s.W, 6*S, s.sem+7) - .5) * dist * S
         dy = (ruido2(s.H, s.W, 26*S, s.sem+13) - .5) * 2 * dist * S + (ruido2(s.H, s.W, 6*S, s.sem+17) - .5) * dist * S
-        m = cv2.remap(m, s.X + dx - desfase[0]*S, s.Y + dy - desfase[1]*S, cv2.INTER_LINEAR)
+        m = cv2.remap(m, s.X + dx - desfase[0]*S, s.Y + dy - desfase[1]*S, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         m = cv2.GaussianBlur(m, (0, 0), .55*S)
         m = np.clip((m - .32) / .36, 0, 1)
         orilla = np.clip(m - cv2.GaussianBlur(m, (0, 0), 2.6*S), 0, 1)

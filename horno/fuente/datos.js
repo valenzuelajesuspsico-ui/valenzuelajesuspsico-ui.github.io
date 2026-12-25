@@ -23,6 +23,10 @@ const FU = {
   lar: ['Larousse Cocina', 'https://laroussecocina.mx/'], mxd: ['México Desconocido', 'https://www.mexicodesconocido.com.mx/calabaza-en-piloncillo.html'],
   kaV: ['King Arthur Baking, cuándo apagar el ventilador', 'https://www.kingarthurbaking.com/blog/2015/02/15/convection-conundrum'],
   atkV: ['America’s Test Kitchen, cuándo usar el ventilador', 'https://www.americastestkitchen.com/how-tos/13972-should-you-be-using-your-oven-s-convection-setting'],
+  brM: ['Breville, medidas del interior del BOV845', 'https://www.bestbuy.com/site/questions/breville-the-smart-oven-pro-convection-toaster-pizza-oven-brushed-stainless-steel/4951000/question/b192d061-9840-3db7-8a3f-549359bddfc4'],
+  acsa: ['Moldes ACSA, catálogo de moldes hechos en México', 'https://moldesacsa.mx/assets/files/info-10037-CATALOGO_2018.pdf'],
+  conf: ['Confita, por qué no hay una medida oficial de plancha', 'https://confita.app/es/blog/medidas-de-plancha-de-pastel/'],
+  bak: ['INMEZA, molde de 25 cm que con orilla mide 27', 'https://www.inmeza.com/collections/moldes-para-hornear-cuadrados'],
   gar: ['Garmin, notificaciones del Venu 3', 'https://www8.garmin.com/manuals/webhelp/GUID-9CC4A873-E034-4A06-B2E0-636DCFE760EE/ES-XM/GUID-5A95D297-7177-4745-ADAF-AC4855E0B7FA.html'],
   son: ['Campanilla: grabación de dominio público, VCSL', 'https://github.com/sgossner/VCSL'],
   pro: ['Ajuste propio, sin probar todavía en tu horno', '']
