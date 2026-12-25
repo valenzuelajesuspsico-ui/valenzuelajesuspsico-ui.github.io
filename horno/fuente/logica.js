@@ -17,8 +17,8 @@
   }
   function porque({ v, u, fan, horno, dif, aj, base, num, tope }) {
     const O = '°' + horno, t = [], G_ = x => horno === 'F' ? Math.abs(x) : r0(Math.abs(x) * 5 / 9);
-    const enO = horno === 'F' ? r0(base) : r0(fc(base));
-    if (u !== horno) t.push(v + ' °' + u + ' son ' + enO + ' ' + O + '.');
+    const enO = r5(horno === 'F' ? base : fc(base));
+    if (u !== horno) t.push(v + ' °' + u + ' son ' + enO + ' ' + O + ' en tu horno.');
     else t.push('Tu receta ya está en ' + O + '.');
     const resta = [];
     if (fan) resta.push(horno === 'F' ? 'Con ventilador se bajan 25' : 'Con ventilador se bajan unos 15');
@@ -26,12 +26,10 @@
     if (aj) resta.push((aj < 0 ? 'se bajan ' : 'se suben ') + G_(aj) + ' por lo que guardaste la vez pasada');
     if (tope) return t[0] + ' Tu horno llega hasta ' + (horno === 'F' ? '450 °F' : '230 °C') + ': ponlo ahí y dale unos minutos más.';
     if (resta.length) { let s = resta.join(' y '); s = s[0].toUpperCase() + s.slice(1); t.push(s + ': queda en ' + num + '.'); }
-    else if (num !== enO) t.push('La perilla avanza de 5 en 5: queda en ' + num + '.');
+    else if (num !== v && u === horno) t.push('La perilla avanza de 5 en 5: queda en ' + num + '.');
     else if (u === horno) t.push('Queda igual.');
     return t.join(' ');
   }
-  /** Tabla rápida: sin y con ventilador. */
-  const tabla = horno => [150, 160, 170, 180, 190, 200, 220].map(c => [c, convertir({ v: c, u: 'C', fan: false, horno }).num, convertir({ v: c, u: 'C', fan: true, horno }).num]);
 
   /** Minuto en que conviene revisar cuando la receta solo da un tiempo. */
   const revisar = m => Math.max(1, m - Math.max(m < 20 ? 3 : 5, r0(m * .12)));
@@ -84,6 +82,6 @@
   }
   function otroMolde(a, b) { const k = area(b) / area(a); return { k, r: Math.round(k * 20) / 20, tandas: k >= .98 ? 1 : Math.ceil(1 / k - .04) }; }
 
-  G.LOG = { cf, fc, r5, convertir, tabla, revisar, reloj, mmss, regla, tramos, area, cabe, FRAC, pulg, fraccion, otroMolde };
+  G.LOG = { cf, fc, r5, convertir, revisar, reloj, mmss, regla, tramos, area, cabe, FRAC, pulg, fraccion, otroMolde };
   if (typeof module !== 'undefined') module.exports = G.LOG;
 })(typeof window !== 'undefined' ? window : globalThis);

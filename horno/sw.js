@@ -1,4 +1,4 @@
-// Guarda la app para usarla sin internet. Con señal carga primero la versión nueva. Lo genera build.js. 422cf065bd
+// Guarda la app para usarla sin internet. Con señal carga primero la versión nueva. Lo genera build.js. 9c0af8e441
 const FILES=["index.html","manifest.json","icon-192.png","icon-512.png"],BASE=self.registration.scope;
 const con=(modo,f)=>new Promise((ok,mal)=>{const q=indexedDB.open("horno-copia",1);q.onupgradeneeded=()=>q.result.createObjectStore("a");q.onerror=()=>mal(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction("a",modo),r=f(t.objectStore("a"));t.oncomplete=()=>{d.close();ok(r&&r.result)};t.onerror=t.onabort=()=>{d.close();mal(t.error)}}});
 const guarda=async(n,r)=>{const v={b:await r.arrayBuffer(),t:r.headers.get("content-type")||""};await con("readwrite",s=>{s.put(v,n)})};
