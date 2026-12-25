@@ -1,0 +1,7 @@
+const { sirve, abre, revisa } = require('./base.js'), assert = require('assert');
+(async () => { const s = await sirve(process.argv[2], 8130), { b, p, err } = await abre({ dpr: 1.5 });
+  await p.addInitScript(() => { window.__g = []; window.claude = { use: async n => n === 'downloads' ? { save: async r => { window.__g.push(r.filename); return { status: 'saved' }; } } : null, hot: { snapshot: f => { window.__snap = f; }, ready: f => { const d = sessionStorage.getItem('hot'); f(d ? JSON.parse(d) : {}); } } }; });
+  const U = 'http://localhost:8130/index.html#/'; await p.goto(U + 'ajustes'); await p.click('text=Guardar copia'); await p.waitForTimeout(100); assert((await p.textContent('#rmsg')).startsWith('Copia guardada: Horno_respaldo_')); assert((await p.evaluate(() => window.__g.length)) === 1);
+  console.log('ajustes', await revisa(p)); await p.screenshot({ path: '/tmp/s0.png', fullPage: true });
+  await p.goto(U + 'mias/nueva'); await p.fill('#nn', 'Pan de elote'); await p.fill('#nt', '170'); await p.evaluate(() => sessionStorage.setItem('hot', JSON.stringify(window.__snap()))); await p.goto('http://localhost:8130/index.html'); await p.reload(); await p.waitForTimeout(300); assert((await p.textContent('h1')) === 'Agregar una receta', await p.textContent('h1')); assert((await p.inputValue('#nn')) === 'Pan de elote' && (await p.inputValue('#nt')) === '170');
+  console.log('bien. errores:', err); await b.close(); s.close(); process.exit(0); })().catch(e => { console.log('FALLO', e.message.slice(0, 500)); process.exit(1); });

@@ -1,0 +1,7 @@
+// una versión nueva se ve al abrir con señal y queda guardada para abrir sin ella
+const { sirve, abre } = require('./base.js'), fs = require('fs'), assert = require('assert');
+fs.rmSync('/tmp/sitio2', { recursive: true, force: true }); fs.mkdirSync('/tmp/sitio2'); for (const f of ['index.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(require('path').join(require('./base.js').SITIO, f), '/tmp/sitio2/' + f);
+(async () => { let s = await sirve('/tmp/sitio2', 8132); const { b, p, err } = await abre({ ctx: { serviceWorkers: 'allow' } }); const U = 'http://localhost:8132/index.html';
+  await p.goto(U); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(800); await p.reload();
+  const f = '/tmp/sitio2/index.html'; fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('¿Qué horneamos hoy?', 'Versión nueva')); await p.reload(); await p.waitForTimeout(300); assert.equal((await p.textContent('h1')).trim(), 'Versión nueva'); await p.waitForTimeout(700);
+  await new Promise(r => { s.close(r); s.closeAllConnections(); }); const t = Date.now(); await p.reload(); assert.equal((await p.textContent('h1')).trim(), 'Versión nueva'); console.log('bien: se actualiza y abre sin internet en', Date.now() - t, 'ms', err.filter(e => !/ERR_/.test(e))); await b.close(); process.exit(0); })().catch(e => { console.log('FALLO', e.message.slice(0, 400)); process.exit(1); });
